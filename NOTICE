@@ -12,6 +12,11 @@ Changes made:
   while per-episode subtitle/chapter options are applied through the mpv IPC API.
 - Improved episode title generation when Emby metadata or episodesInfo is incomplete.
 - Removed the automatic update script and its launcher menu entry.
+- Added a GitHub self-hosted modified userscript (user_script/embyToLocalPlayer.user.js)
+  with its own name, namespace and update URL; the portable package bundles it in
+  user_script/ and the current userscript version is 2026.12.12.1.
+- Synced upstream fixes from kjtsune/embyToLocalPlayer through commit 128c56c
+  (including fixes #199 and #200).
 - Added local startup helper and packaging/compliance notes.
 
 Licensed under the Apache License, Version 2.0.

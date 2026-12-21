@@ -2,8 +2,10 @@
 >
 > 上游仓库：https://github.com/kjtsune/embyToLocalPlayer
 >
-> 本仓库仅包含个人修改：修复 mpv/Emby 播放列表在未探测条目时显示 URL 而不是剧集标题的问题，并同步收录少量健壮性修复。
+> 本仓库为个人维护的修改版：修复 mpv/Emby 播放列表在未探测条目时显示 URL 而不是剧集标题的问题，同步收录上游的健壮性修复，并提供 GitHub 自托管的油猴脚本。本仓库不是上游官方版本，也不提供上游官方支持。
 > 使用前请优先阅读上游 README 与 FAQ。
+>
+> 当前发行版：`2026.12.12.1`，基于上游 `kjtsune/embyToLocalPlayer @ 128c56c`。便携包 `etlp-python-embed-win32.zip` 内含自托管修改版 `user_script/embyToLocalPlayer.user.js`（版本 `2026.12.12.1`）。
 >
 > 详细修改见 [NOTICE](NOTICE)。
 
@@ -49,14 +51,11 @@ etlp - Emby/Jellyfin 调用 PotPlayer mpv IINA MPC VLC 播放，并回传播放�
    [Violentmonkey](https://chrome.google.com/webstore/detail/violent-monkey/jinjaccalgkegednnccohejagnlnfdag)
    已知问题：新版 chrome 可能无法安装。
 2. 安装油猴脚本并刷新 Emby 页面。本仓库修改版（GitHub 自托管，不发布到 Greasy Fork）：[安装地址](https://raw.githubusercontent.com/Tangerinell/embyToLocalPlayer/main/user_script/embyToLocalPlayer.user.js)
-3. 方案三选一，下载并解压 `.zip` 到任意英文路径。 [发布页](https://github.com/Tangerinell/embyToLocalPlayer/releases)
-    * 推荐: `etlp-mpv-py-embed-win32.zip` (mpv 播放器 | Windows only | 快捷键见 FAQ)  
-      无需修改配置文件，查看下方 `.bat` 运行方法。
-    * `etlp-python-embed-win32.zip` (Windows only)  
-      修改配置文件：`embyToLocalPlayer_config.ini` 中的播放器路径，以及播放器选择。
-    * `embyToLocalPlayer.zip` (Windows / Linux / macOS)  
-      安装 Python (勾选 add to path) [官网](https://www.python.org/downloads/)  
-      修改配置文件：`embyToLocalPlayer_config.ini` 中的播放器路径，以及播放器选择。
+3. 下载并解压 Release 中的 Windows 便携包到任意英文路径：
+   [`etlp-python-embed-win32.zip`](https://github.com/Tangerinell/embyToLocalPlayer/releases/latest/download/etlp-python-embed-win32.zip)（[发布页](https://github.com/Tangerinell/embyToLocalPlayer/releases)）
+   包内已包含 `python_embed/`、`utils/`、`user_script/` 和配置文件，无需另装 Python。解压后修改 `embyToLocalPlayer_config.ini` 中的播放器路径以及播放器选择，查看下方 `.bat` 运行方法。
+
+   > 本 fork 目前只发布上述 Windows 便携包，不含 mpv。下文提到的 `etlp-mpv-py-embed-win32.zip`、`embyToLocalPlayer.zip` 等其他形式属于上游发行版，本 fork 不提供；如需使用请前往[上游发布页](https://github.com/kjtsune/embyToLocalPlayer/releases)，或自行安装 Python 后按上游文档从源码运行。
 
 > 前置说明
 
@@ -173,12 +172,14 @@ https://github.com/kjtsune/embyToLocalPlayer#faq
 
 > 如何更新
 
-本项目已移除自动更新脚本。下载新的 release 便携包后，手动覆盖替换：
+本项目已移除内置的自动更新脚本，更新需手动进行。到[发布页](https://github.com/Tangerinell/embyToLocalPlayer/releases/latest)下载新的 `etlp-python-embed-win32.zip` 后，解压并覆盖旧目录中的：
 
-1. `utils/`、`embyToLocalPlayer.py`、`embyToLocalPlayer_debug.bat`
-2. 保留你自己的 `embyToLocalPlayer_config.ini`
+1. `utils/`、`embyToLocalPlayer.py`、`embyToLocalPlayer_debug.bat`、`NOTICE`、`README.md`
+2. `user_script/`（包含自托管修改版 `embyToLocalPlayer.user.js` 和辅助脚本 `linkDoubanTrakt.user.js`）
+3. 保留你自己的 `embyToLocalPlayer_config.ini` 以及其他个人配置
 
-* 油猴脚本有时也要更新。
+* 油猴脚本有时也要更新：可将包内 `user_script/embyToLocalPlayer.user.js` 重新拖入 Tampermonkey，或使用[安装地址](https://raw.githubusercontent.com/Tangerinell/embyToLocalPlayer/main/user_script/embyToLocalPlayer.user.js)通过脚本的自托管更新地址更新。
+* 每个 Release 的说明附有附件 SHA256，可先校验哈希再覆盖。
 
 > 如何反馈
 
