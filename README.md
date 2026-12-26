@@ -5,7 +5,7 @@
 > 本仓库为个人维护的修改版：修复 mpv/Emby 播放列表在未探测条目时显示 URL 而不是剧集标题的问题，同步收录上游的健壮性修复，并提供 GitHub 自托管的油猴脚本。本仓库不是上游官方版本，也不提供上游官方支持。
 > 使用前请优先阅读上游 README 与 FAQ。
 >
-> 当前发行版：`2026.12.12.1`，基于上游 `kjtsune/embyToLocalPlayer @ 128c56c`。便携包 `etlp-python-embed-win32.zip` 内含自托管修改版 `user_script/embyToLocalPlayer.user.js`（版本 `2026.12.12.1`）。
+> 当前发行版：`2026.12.26`，基于上游 `kjtsune/embyToLocalPlayer @ 128c56c`。便携包 `etlp-python-embed-win32.zip` 内含自托管修改版 `user_script/embyToLocalPlayer.user.js`（版本 `2026.12.12.1`，本轮未变更）。
 >
 > 详细修改见 [NOTICE](NOTICE)。
 
